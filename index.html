@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Développeur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: sticky top bar, one centered column, sections separated by hairlines, projects in a grid */
+  --bg:#f4f6f8;
+  --surface:#ffffff;
+  --ink:#0f1b2d;
+  --muted:#52607a;
+  --line:#d9e0ea;
+  --accent:#0a7c6e;
+  --accent-ink:#ffffff;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1220;--surface:#121c2f;--ink:#e8eef8;--muted:#9aa9c2;--line:#22304a;--accent:#3ed1b9;--accent-ink:#06201c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220;--surface:#121c2f;--ink:#e8eef8;--muted:#9aa9c2;--line:#22304a;--accent:#3ed1b9;--accent-ink:#06201c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:var(--font-mono);font-weight:500;text-decoration:none;font-size:15px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--ink)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.9rem;font-weight:700;margin-bottom:24px}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 14px;max-width:65ch}
+.hero{padding:72px 0 56px}
+.tag{font-family:var(--font-mono);color:var(--accent);font-size:14px;margin-bottom:16px;display:block}
+.lead{font-size:1.2rem;color:var(--muted);margin:20px 0 28px;max-width:56ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:var(--surface);cursor:pointer;font:inherit;font-weight:500;color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{filter:brightness(.96)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+.fact{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+.fact b{display:block;font-family:var(--font-display)}
+.fact span{color:var(--muted);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-family:var(--font-mono);font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--muted)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.projects .card p{color:var(--muted);font-size:16px;margin:0}
+.projects .card a.more{margin-top:auto;color:var(--accent);font-weight:500;text-decoration:none}
+.projects .card a.more:hover{text-decoration:underline}
+.yt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;gap:12px}
+.contact-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.mail{font-family:var(--font-mono);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 16px;overflow-wrap:anywhere}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.note{font-family:var(--font-mono);font-size:13px;background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:10px 14px;margin-top:28px;color:var(--muted);max-width:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">&lt;<span>ilhame</span>.dev /&gt;</a>
+    <nav aria-label="Navigation principale">
+      <a href="#apropos">À propos</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#chaine">Chaîne</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero">
+    <span class="tag">// développeuse web · Maroc</span>
+    <h1>ILHAME JAWADI, je construis des sites et j'explique comment ils fonctionnent.</h1>
+    <p class="lead">Titulaire d'une licence en développement informatique. Je crée des applications web simples et solides, et je transmets ce que j'apprends en darija sur ma chaîne YouTube Hack w Fhem.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn" href="#contact">Me contacter</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Licence en développement informatique</b><span>[Nom de l'établissement, année]</span></div>
+      <div class="fact"><b>Langues</b><span>Darija, français, anglais</span></div>
+      <div class="fact"><b>Disponible pour</b><span>Stage, emploi, freelance, télétravail</span></div>
+    </div>
+    <p class="note">Les textes entre crochets sont des exemples : remplacez-les par vos vraies informations.</p>
+  </section>
+
+  <section id="apropos">
+    <h2>À propos</h2>
+    <p>Je m'appelle ILHAME JAWADI. J'ai étudié le développement informatique et j'aime comprendre comment les choses marchent avant de les construire. Mon objectif : créer des outils utiles et rendre l'informatique accessible à ceux qui apprennent en darija.</p>
+    <p>En dehors du code, je m'intéresse à la sécurité informatique défensive : protéger ses comptes, reconnaître les arnaques, comprendre les bonnes pratiques.</p>
+  </section>
+
+  <section id="competences">
+    <h2>Compétences</h2>
+    <div class="skills">
+      <div class="card">
+        <h3>Front-end</h3>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      </div>
+      <div class="card">
+        <h3>Back-end et données</h3>
+        <ul class="chips"><li>Python</li><li>SQL</li><li>API REST</li></ul>
+      </div>
+      <div class="card">
+        <h3>Outils</h3>
+        <ul class="chips"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Linux</li></ul>
+      </div>
+      <div class="card">
+        <h3>Sécurité (bases)</h3>
+        <ul class="chips"><li>Mots de passe</li><li>2FA</li><li>Phishing</li><li>Réseaux</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <h2>Projets</h2>
+    <div class="projects">
+      <article class="card">
+        <h3>[Nom du projet 1]</h3>
+        <p>[Une phrase : ce que fait le projet et pour qui.]</p>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <a class="more" href="#">Voir sur GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>[Nom du projet 2]</h3>
+        <p>[Par exemple : une application de gestion développée pendant la licence.]</p>
+        <ul class="chips"><li>Python</li><li>SQL</li></ul>
+        <a class="more" href="#">Voir sur GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>[Nom du projet 3]</h3>
+        <p>[Par exemple : un bot Telegram ou un site personnel.]</p>
+        <ul class="chips"><li>Python</li><li>API</li></ul>
+        <a class="more" href="#">Voir sur GitHub →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="chaine">
+    <h2>Ma chaîne YouTube</h2>
+    <div class="yt">
+      <h3>Hack w Fhem</h3>
+      <p>Des vidéos en darija pour apprendre la programmation et protéger ses comptes en ligne : Python, bases du web, sécurité pour tout le monde.</p>
+      <div class="btns"><a class="btn primary" href="#">Voir la chaîne</a></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Un stage, un projet ou une question ? Écrivez-moi.</p>
+    <div class="contact-row">
+      <span class="mail" id="email">itsnurseindia92@gmail.com</span>
+      <button class="btn" type="button" id="copy">Copier l'email</button>
+      <a class="btn" href="#">LinkedIn</a>
+      <a class="btn" href="#">GitHub</a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 ILHAME. Fait à la main avec HTML et CSS.</div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy'),mail=document.getElementById('email');
+  btn.addEventListener('click',function(){
+    try{
+      navigator.clipboard.writeText(mail.textContent).then(function(){btn.textContent='Copié ✓';setTimeout(function(){btn.textContent="Copier l'email"},1800)},function(){btn.textContent='Copie impossible'});
+    }catch(e){btn.textContent='Copie impossible'}
+  });
+})();
+</script>
+</body>
+</html>
